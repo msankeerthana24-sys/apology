@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>An Apology 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --pink: #FF6B9D;
+    --soft-pink: #FFB3CC;
+    --blush: #FFF0F5;
+    --lavender: #C9B8FF;
+    --mint: #B8FFE8;
+    --peach: #FFD4B8;
+    --gold: #FFD700;
+    --deep: #2D1B33;
+    --text: #4A2C5A;
+  }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #FFF0F5 0%, #F8E8FF 50%, #E8F4FF 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .page {
+    display: none;
+    min-height: 100vh;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page.active { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.25;
+    pointer-events: none;
+    z-index: 0;
+    animation: drift 8s ease-in-out infinite alternate;
+  }
+  .blob1 { width: 400px; height: 400px; background: #FF6B9D; top: -100px; left: -100px; animation-delay: 0s; }
+  .blob2 { width: 300px; height: 300px; background: #C9B8FF; top: 50%; right: -80px; animation-delay: 2s; }
+  .blob3 { width: 350px; height: 350px; background: #B8FFE8; bottom: -100px; left: 30%; animation-delay: 4s; }
+
+  @keyframes drift { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(20px, 30px) scale(1.05); } }
+
+  .card {
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(20px);
+    border-radius: 32px;
+    padding: 2.5rem 3rem;
+    max-width: 680px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(255,107,157,0.2), 0 4px 20px rgba(0,0,0,0.06);
+    position: relative;
+    z-index: 1;
+    border: 1.5px solid rgba(255,179,204,0.4);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: var(--text);
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+
+  h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--text); text-align: center; margin-bottom: 1rem; }
+
+  p {
+    color: #6A4A7A;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .sticker-row {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+    font-size: 2rem;
+  }
+
+  .sticker {
+    display: inline-block;
+    animation: wiggle 2s ease-in-out infinite;
+  }
+
+  .sticker:nth-child(2n) { animation-delay: 0.3s; }
+  .sticker:nth-child(3n) { animation-delay: 0.6s; }
+  .sticker:nth-child(4n) { animation-delay: 0.9s; }
+  .sticker:nth-child(5n) { animation-delay: 1.2s; }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-5deg) scale(1); }
+    50% { transform: rotate(5deg) scale(1.15); }
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all 0.25s cubic-bezier(.34,1.56,.64,1);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+
+  .btn:hover { transform: scale(1.07) translateY(-2px); }
+  .btn:active { transform: scale(0.97); }
+
+  .btn-yes {
+    background: linear-gradient(135deg, #FF6B9D, #FF8CC8);
+    color: white;
+    box-shadow: 0 6px 20px rgba(255,107,157,0.45);
+  }
+
+  .btn-no {
+    background: rgba(255,255,255,0.7);
+    color: #8A6A9A;
+    border: 2px solid rgba(200,180,220,0.5);
+  }
+
+  .btn-next {
+    background: linear-gradient(135deg, #C9B8FF, #A08FFF);
+    color: white;
+    box-shadow: 0 6px 20px rgba(160,143,255,0.4);
+  }
+
+  .btn-spotify {
+    background: linear-gradient(135deg, #1DB954, #17A348);
+    color: white;
+    box-shadow: 0 6px 20px rgba(29,185,84,0.4);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.05rem;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .confession-text {
+    background: linear-gradient(135deg, rgba(255,179,204,0.2), rgba(201,184,255,0.2));
+    border-radius: 20px;
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+    border-left: 4px solid var(--pink);
+  }
+
+  .farewell-card {
+    background: linear-gradient(135deg, rgba(45,27,51,0.92), rgba(80,40,80,0.92));
+    color: white;
+    text-align: center;
+    padding: 3rem;
+    border-radius: 32px;
+    max-width: 600px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .farewell-card h1 { color: #FFD4B8; font-size: 2rem; }
+  .farewell-card p { color: #E8C8F0; }
+  .curtain-emoji { font-size: 3rem; display: block; margin: 1rem 0; }
+
+  .flower-bomb {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3rem;
+    font-size: 1.8rem;
+    margin: 1.2rem 0;
+    line-height: 1.4;
+  }
+
+  .flower {
+    animation: floatUp 3s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  .flower:nth-child(3n) { animation-delay: 0.5s; }
+  .flower:nth-child(5n) { animation-delay: 1s; }
+  .flower:nth-child(7n) { animation-delay: 1.5s; }
+  .flower:nth-child(11n) { animation-delay: 2s; }
+
+  @keyframes floatUp {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+  }
+
+  .quiz-container { text-align: center; }
+
+  .progress-bar {
+    background: rgba(200,180,220,0.3);
+    border-radius: 50px;
+    height: 8px;
+    width: 100%;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #FF6B9D, #C9B8FF);
+    border-radius: 50px;
+    transition: width 0.4s ease;
+  }
+
+  .question-num {
+    font-size: 0.85rem;
+    color: #A080B0;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--text);
+    margin: 0.8rem 0 1.2rem;
+    line-height: 1.5;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin: 1rem 0;
+  }
+
+  .option-btn {
+    background: rgba(255,255,255,0.7);
+    border: 2px solid rgba(200,180,220,0.4);
+    border-radius: 16px;
+    padding: 0.9rem 1rem;
+    cursor: pointer;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    transition: all 0.2s ease;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .option-btn:hover {
+    background: rgba(255,107,157,0.12);
+    border-color: var(--pink);
+    transform: scale(1.03);
+  }
+
+  .option-btn.selected {
+    background: linear-gradient(135deg, rgba(255,107,157,0.2), rgba(201,184,255,0.2));
+    border-color: var(--pink);
+    color: var(--text);
+  }
+
+  .ack-bubble {
+    background: linear-gradient(135deg, rgba(255,179,204,0.3), rgba(201,184,255,0.3));
+    border-radius: 20px;
+    padding: 1rem 1.5rem;
+    margin: 1rem 0;
+    font-style: italic;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 1.05rem;
+    border: 1.5px solid rgba(255,107,157,0.3);
+    display: none;
+  }
+
+  .hug-emoji {
+    font-size: 6rem;
+    display: block;
+    text-align: center;
+    animation: hugggg 1.5s ease-in-out infinite;
+    margin: 0.5rem 0;
+  }
+
+  @keyframes hugggg {
+    0%, 100% { transform: scale(1) rotate(-3deg); }
+    50% { transform: scale(1.15) rotate(3deg); }
+  }
+
+  .confetti-row {
+    font-size: 1.5rem;
+    text-align: center;
+    margin: 0.5rem 0;
+    animation: shimmer 1s ease-in-out infinite alternate;
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(-5px); opacity: 0.8; }
+    100% { transform: translateX(5px); opacity: 1; }
+  }
+
+  .confetti-particle {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    border-radius: 2px;
+    animation: fall linear forwards;
+    z-index: 99;
+    pointer-events: none;
+  }
+
+  @keyframes fall {
+    0% { top: -10px; opacity: 1; transform: rotate(0deg) translateX(0); }
+    100% { top: 110vh; opacity: 0; transform: rotate(720deg) translateX(80px); }
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .page.active .card,
+  .page.active .farewell-card {
+    animation: slideIn 0.5s cubic-bezier(.34,1.56,.64,1) forwards;
+  }
+
+  .tag {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(255,107,157,0.15), rgba(201,184,255,0.15));
+    border: 1.5px solid rgba(255,107,157,0.3);
+    border-radius: 50px;
+    padding: 0.3rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #8A5A9A;
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<!-- PAGE 1: Confession -->
+<div class="page active" id="page1">
+  <div class="card">
+    <div style="text-align:center;">
+      <div class="tag">💌 An Apology to ROHAN </div>
+    </div>
+
+    <h1>Okay…sry, ROHAN...... I Messed IT Up 🙈</h1>
+
+    <div class="sticker-row">
+      <span class="sticker">😭</span>
+      <span class="sticker">🙏</span>
+      <span class="sticker">💔</span>
+      <span class="sticker">🥺</span>
+      <span class="sticker">🌸</span>
+      <span class="sticker">😬</span>
+      <span class="sticker">✨</span>
+    </div>
+
+    <div class="confession-text">
+      <p style="text-align:left; margin:0;">
+        Look, I'm not great at apologies and not good at romance or feminine type lady.<br>
+        Actually that might be part of the problem. 😅<br><br>
+        But here I am — building a whole <em>website</em> because I care enough to be embarrassing about it.
+        That has to count for something, right? 🫶<br><br>
+        I'm sorry. Genuinely, truly, with all my dramatic little heart — <strong>I am sorry.</strong>
+        You deserved better and I know it. 💕
+      </p>
+    </div>
+
+    <p style="font-size:1.1rem; font-weight: 600; color: var(--text);">So… what do you say? 👇</p>
+
+    <div class="btn-row">
+      <button class="btn btn-yes" onclick="goTo('page2')">I accept your apology 🌸</button>
+      <button class="btn btn-no" onclick="goTo('farewell')">Absolutely not 😤</button>
+    </div>
+  </div>
+</div>
+
+<!-- FAREWELL: Dramatic exit -->
+<div class="page" id="farewell">
+  <div class="farewell-card">
+    <span class="curtain-emoji">🎭</span>
+    <h1>And So… It Ends.</h1>
+    <div class="sticker-row" style="font-size:1.5rem;">
+      <span class="sticker">💀</span>
+      <span class="sticker">🌹</span>
+      <span class="sticker">🕯️</span>
+      <span class="sticker">🌧️</span>
+      <span class="sticker">🥀</span>
+    </div>
+    <p style="color:#E8C8F0; font-size:1rem; line-height:1.9;">
+      Very well. I shall take my leave.<br>
+      Off into the cold, grey, <em>unforgiving</em> world.<br>
+      Alone. In the rain. Probably.<br><br>
+      May your days be long and your WiFi strong.<br>
+      May you never run out of battery at 3%.<br>
+      May your food delivery always arrive warm.<br><br>
+      <strong style="color:#FFD4B8; font-size:1.1rem;">
+        I will remember you… always. 🌹
+      </strong><br><br>
+      <em style="font-size:0.9rem; color:#C8A0D8;">
+        (Okay but seriously if you change your mind, refresh the page. I'm not going anywhere 😭)
+      </em>
+    </p>
+    <div class="sticker-row" style="font-size:2rem; margin-top:1rem;">
+      <span class="sticker">👋</span>
+      <span class="sticker">💔</span>
+      <span class="sticker">🌧️</span>
+    </div>
+    <button class="btn btn-yes" style="margin-top:1.5rem;" onclick="goTo('page1')">Fine… I changed my mind 🙄</button>
+  </div>
+</div>
+
+<!-- PAGE 2: Thank You -->
+<div class="page" id="page2">
+  <div class="card">
+    <div style="text-align:center;">
+      <div class="tag">🌺 You're an angel</div>
+    </div>
+
+    <h1>THANK YOU!!! 🎉</h1>
+
+    <div class="flower-bomb" id="flowerBomb">
+      🌸🌺🌼🌻🌹🌷💐🌸🌺🌼🌻
+      🌷💮🪷🌸🌹🌺🌻🌼💐🌷🌸
+      🌺🌼🌻🌹🌷💐🪷🌸🌺🌼🌻
+      🌷🌸🌹🌺💮🌻🌼💐🪷🌸🌷
+    </div>
+
+    <p style="font-size:1.15rem; font-weight:600; color:var(--text);">
+      You have NO idea how much this means. Honestly? I might cry. 😭✨
+    </p>
+
+    <div class="confession-text">
+      <p style="text-align:left; margin:0; color:#6A4A7A;">
+        You are the kind of person who forgives even when they don't have to.
+        That's rare. That's beautiful. That's <em>you.</em> 🫶<br><br>
+        I promise to do better. Pinky promise. Written in invisible flower. seriously, im not into this cute or pink stuff but fahhhhhhhhh !!!!! i had to impress u. 🌸💕
+      </p>
+    </div>
+
+    <div class="sticker-row">
+      <span class="sticker">🦋</span>
+      <span class="sticker">✨</span>
+      <span class="sticker">💖</span>
+      <span class="sticker">🌈</span>
+      <span class="sticker">🎊</span>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-next" onclick="goTo('page3')">Okay okay, continue → 🎀</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3: jst questions -->
+<div class="page" id="page3">
+  <div class="card">
+    <div style="text-align:center;">
+      <div class="tag">🧠 mmmm </div>
+    </div>
+    <h2>Let's discuss the underline prblm 👀</h2>
+
+    <div class="quiz-container">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+
+      <div id="questionArea">
+        <div class="question-num" id="questionNum">Question 1 of 4</div>
+        <div class="question-text" id="questionText">Loading...</div>
+        <div class="options-grid" id="optionsGrid"></div>
+        <div class="ack-bubble" id="ackBubble"></div>
+      </div>
+
+      <div id="quizDone" style="display:none; text-align:center;">
+        <div style="font-size:3rem; margin:0.5rem 0;">🏆</div>
+        <h2 style="margin-bottom:0.5rem;">You know me TOO well 😂</h2>
+        <p>It's great to know what was the issue — iconic.</p>
+        <div class="sticker-row">
+          <span class="sticker">🥇</span>
+          <span class="sticker">🎉</span>
+          <span class="sticker">💫</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-next" onclick="goTo('page4'); launchConfetti()">Final surprise → 🤗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4: a big Hug Reunion -->
+<div class="page" id="page4">
+  <div class="card">
+    <div style="text-align:center;">
+      <div class="tag">🎊 We're back, baby!</div>
+    </div>
+
+    <h1>Come here, you! 🤗</h1>
+
+    <span class="hug-emoji">🫂</span>
+
+    <div class="confetti-row">🎉 🎊 ✨ 🎈 🎉 🎊 ✨</div>
+
+    <p style="font-size:1.15rem; font-weight:700; color:var(--text); margin:0.8rem 0;">
+      We did it!! Friendship restored! Fully charged! Back online! 💯
+    </p>
+
+    <div class="confession-text">
+      <p style="text-align:left; margin:0; color:#6A4A7A;">
+        Some bonds are unbreakable — even when we're being completely ridiculous. 😂<br>
+        You + me = chaos, but the <em>best</em> kind of chaos. 💕<br><br>
+        Now let's celebrate the reunion the right way…🎵
+      </p>
+    </div>
+
+    <div class="sticker-row">
+      <span class="sticker">🥳</span>
+      <span class="sticker">💃</span>
+      <span class="sticker">🕺</span>
+      <span class="sticker">🎶</span>
+      <span class="sticker">🌟</span>
+    </div>
+
+    <div class="btn-row" style="flex-direction:column; align-items:center; gap:1rem;">
+      <!-- 👇 REPLACE the href below with YOUR Spotify playlist link -->
+      <a href="https://open.spotify.com/track/2rizacJSyD9S1IQUxUxnsK?si=o-4dy-moQY2U_Z81BydFFQ" target="_blank" class="btn btn-spotify">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white" style="flex-shrink:0"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+        Open and listen hehe  🎵
+      </a>
+      <button class="btn" style="background:rgba(255,255,255,0.6); color:#8A6A9A; border:2px solid rgba(200,180,220,0.4); font-size:0.95rem;" onclick="goTo('page1')">
+        Read the apology again 😌
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ✏️ EDIT YOUR QUESTIONS HERE
+const questions = [
+  {
+    q: 'what is one "small thing" i do that you\'ve been afraid to ask me to stop?',
+    options: [
+      'using a certain phrase or word',
+      'talking too long'
+    ],
+    acks: [
+      "i'll try not to use those. 😂",
+      "Hmm, possible. But very boring for me. 🤔"
+    ]
+  },
+
+  {
+    q: 'How do you feel about "calling" (voice/video) specifically to resolve a fight?',
+    options: [
+      'nervous?',
+      'i hate it',
+      'i like it',
+      'i avoid arguments'
+    ],
+    acks: [
+      "Ooh, i'll make sure to not rush or drag the issue 😌",
+      "YES. i'll keep that in mind. 🫶",
+      "YAY! i like how we resolve things and grow 🌸",
+      "i understand. hope u heal that 💕"
+    ]
+  },
+
+  {
+    q: "when you ghost me, what do u wish i'd do instead of arguing?",
+    options: [
+      'just leave me alone until i reach back out on my own',
+      'ask me how much time i need',
+      'know that it was the end'
+    ],
+    acks: [
+      "yes, just let me know that u need space instead of talking about the issue 😌",
+      "YES. i'll keep that in mind 🫶",
+      "i'll keep that in my mind 💔"
+    ]
+  },
+
+  {
+    q: 'what defines an "important" convo for u? 🌙',
+    options: [
+      'about future goals and about us',
+      'daily updates',
+      'sharing deep personal feelings',
+      'anything that requires serious focused response'
+    ],
+    acks: [
+      "this is me. but only when i feel the other person is interested 😂",
+      "that is usually how convo starts with anyone, so with me too 🌸",
+      "honestly, i'd love to. but u wanted us to stay platonic 📺",
+      "i'll try to stop initiating and only answer if u need something 💀💕"
+    ]
+  },
+
+  {
+    q: 'if i want to share my "random thoughts", how should i do it so it doesn\'t overwhelm you? 💖',
+    options: [
+      'one single paragraph 😂',
+      'wait until im free to chat',
+      "send them, but tell me i don't need to reply immediately",
+      'never share ur random shit'
+    ],
+    acks: [
+      "it was a trauma response. i wasn't like this before. will heal myself 😤💕",
+      "okay, i'll say hi and wait 📱✨",
+      "yes, sure! 🫶",
+      "noted 🥹"
+    ]
+  }
+];
+   let currentQ = 0;
+  let answered = false;
+
+  function loadQuestion() {
+    const q = questions[currentQ];
+    document.getElementById('questionNum').textContent = `Question ${currentQ + 1} of ${questions.length}`;
+    document.getElementById('questionText').textContent = q.q;
+    document.getElementById('progressFill').style.width = `${(currentQ / questions.length) * 100}%`;
+    document.getElementById('ackBubble').style.display = 'none';
+    answered = false;
+
+    const grid = document.getElementById('optionsGrid');
+    grid.innerHTML = '';
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = opt;
+      btn.onclick = () => selectAnswer(i, btn);
+      grid.appendChild(btn);
+    });
+  }
+
+  function selectAnswer(idx, btn) {
+    if (answered) return;
+    answered = true;
+
+    document.querySelectorAll('.option-btn').forEach(b => b.style.opacity = '0.5');
+    btn.style.opacity = '1';
+    btn.classList.add('selected');
+
+    const ack = document.getElementById('ackBubble');
+    ack.textContent = questions[currentQ].acks[idx];
+    ack.style.display = 'block';
+
+    setTimeout(() => {
+      currentQ++;
+      if (currentQ < questions.length) {
+        loadQuestion();
+      } else {
+        document.getElementById('progressFill').style.width = '100%';
+        setTimeout(() => {
+          document.getElementById('questionArea').style.display = 'none';
+          document.getElementById('quizDone').style.display = 'block';
+        }, 1000);
+      }
+    }, 2200);
+  }
+
+  function goTo(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+
+    if (id === 'page3') {
+      currentQ = 0;
+      document.getElementById('questionArea').style.display = 'block';
+      document.getElementById('quizDone').style.display = 'none';
+      loadQuestion();
+    }
+  }
+
+  function launchConfetti() {
+    const colors = ['#FF6B9D','#C9B8FF','#FFD700','#B8FFE8','#FF8CC8','#A08FFF','#FFB3CC'];
+    for (let i = 0; i < 80; i++) {
+      setTimeout(() => {
+        const el = document.createElement('div');
+        el.className = 'confetti-particle';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.background = colors[Math.floor(Math.random() * colors.length)];
+        el.style.width = (Math.random() * 8 + 6) + 'px';
+        el.style.height = (Math.random() * 8 + 6) + 'px';
+        el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        el.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        el.style.animationDelay = (Math.random() * 1) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4000);
+      }, i * 40);
+    }
+  }
+
+  loadQuestion();
+</script>
+</body>
+</html>
